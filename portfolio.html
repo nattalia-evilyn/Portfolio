@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Nattalia Evilyn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Variáveis de Cores (Tema Marrom & Creme) --- */
+        :root {
+            --creme-bg: #F9F5F0;       /* Fundo Creme Suave */
+            --marrom-escuro: #4A3B32;  /* Texto Principal */
+            --marrom-medio: #8D6E63;   /* Detalhes */
+            --marrom-botao: #5D4037;   /* Botões */
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--creme-bg);
+            color: var(--marrom-escuro);
+            line-height: 1.6;
+        }
+
+        /* --- NOVO: Estilo da Navegação (Header) --- */
+        header {
+            position: fixed; /* Fixa no topo */
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between; /* Nome na esquerda, links na direita */
+            align-items: center;
+            background-color: rgba(249, 245, 240, 0.95); /* Fundo levemente transparente */
+            backdrop-filter: blur(5px); /* Efeito de desfoque atrás (igual imagem) */
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03); /* Sombra suave */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--marrom-botao);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--marrom-medio);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Espaço entre ícone e texto */
+            transition: color 0.3s;
+            padding-bottom: 3px;
+            border-bottom: 2px solid transparent; /* Borda invisível */
+        }
+
+        /* Efeito Hover (passar o mouse) igual da imagem */
+        .nav-links a:hover {
+            color: var(--marrom-botao);
+            border-bottom: 2px solid var(--marrom-botao); /* Borda aparece */
+        }
+
+        /* --- Layout Principal --- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 80px; /* Compensar a altura do header fixo */
+            text-align: center;
+        }
+
+        /* --- Estilo da Foto --- */
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--marrom-medio);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(74, 59, 50, 0.2);
+        }
+
+        /* --- Textos --- */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--marrom-botao);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--marrom-medio);
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        /* --- Botões --- */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--marrom-botao);
+            color: var(--branco);
+            border: 2px solid var(--marrom-botao);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--marrom-botao);
+            border: 2px solid var(--marrom-botao);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.3);
+        }
+
+        /* --- Redes Sociais --- */
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 1.8rem;
+        }
+
+        .social-links a {
+            color: var(--marrom-medio);
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--marrom-botao);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .btn-container { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+            
+            /* Ajuste do Header no celular */
+            header { padding: 15px 20px; }
+            .nav-links span { display: none; } /* Esconde o texto, mostra só ícone no mobile */
+            .logo { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Nattalia E.</div>
+        <nav class="nav-links">
+            <a href="#">
+                <i class="fa-solid fa-house"></i> <span>Home</span>
+            </a>
+            <a href="https://github.com/nattalia-evilyn?tab=repositories" target="_blank">
+                <i class="fa-solid fa-briefcase"></i> <span>Projetos</span>
+            </a>
+            <a href="contato.html">
+                <i class="fa-solid fa-paper-plane"></i> <span>Me Contrate</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <img src="https://github.com/nattalia-evilyn.png" alt="Foto de Nattalia Evilyn" class="profile-img">
+
+        <h1>Olá, sou Nattalia Evilyn</h1>
+        <p class="subtitle">
+            Estudante de Desenvolvimento Front-end há 1 ano. <br>
+            Apaixonada por criar interfaces web limpas e funcionais.
+        </p>
+
+        <div class="btn-container">
+            <a href="contato.html" class="btn btn-primary">
+                <i class="fa-solid fa-envelope"></i> Me Contrate
+            </a>
+            
+            <a href="https://github.com/nattalia-evilyn?tab=repositories" target="_blank" class="btn btn-secondary">
+                <i class="fa-solid fa-code"></i> Ver Projetos
+            </a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://instagram.com/natthy_43143" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            
+            <a href="https://github.com/nattalia-evilyn" target="_blank" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/nattalia-evilyn-pg/" target="_blank" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

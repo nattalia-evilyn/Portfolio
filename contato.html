@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me Contrate | Nattalia Evilyn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Mantendo a Identidade Visual (Marrom & Creme) --- */
+        :root {
+            --bg-creme: #FDFBF7;
+            --marrom-escuro: #3E2723;
+            --marrom-claro: #8D6E63;
+            --marrom-botao: #4E342E;
+            --branco: #FFFFFF;
+            --bg-input: #F5F0EB; /* Cor de fundo dos campos */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-creme);
+            color: var(--marrom-escuro);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- Botão Voltar --- */
+        .btn-voltar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--marrom-claro);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .btn-voltar:hover {
+            color: var(--marrom-escuro);
+        }
+
+        /* --- Container do Formulário --- */
+        .container-contato {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--branco);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(62, 39, 35, 0.08);
+            border: 1px solid rgba(141, 110, 99, 0.2);
+            animation: slideUp 0.8s ease;
+        }
+
+        h1 {
+            color: var(--marrom-botao);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p.intro {
+            text-align: center;
+            color: var(--marrom-claro);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* --- Estilo dos Campos (Inputs) --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--marrom-escuro);
+            margin-bottom: -10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #E0D6D1;
+            background-color: var(--bg-input);
+            color: var(--marrom-escuro);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--marrom-claro);
+            background-color: var(--branco);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical; /* Permite redimensionar apenas na vertical */
+        }
+
+        /* --- Botão Enviar --- */
+        .btn-enviar {
+            background-color: var(--marrom-botao);
+            color: var(--branco);
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--marrom-escuro);
+            transform: translateY(-2px);
+        }
+
+        /* --- Link direto de email --- */
+        .email-direto {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--marrom-claro);
+        }
+        
+        .email-direto a {
+            color: var(--marrom-botao);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="portfolio.html" class="btn-voltar">
+        <i class="fa-solid fa-arrow-left"></i> Voltar
+    </a>
+
+    <div class="container-contato">
+        <h1>Vamos Trabalhar Juntos?</h1>
+        <p class="intro">
+            Tem uma oportunidade ou ideia de projeto? <br>
+            Preencha abaixo para me enviar um e-mail direto.
+        </p>
+
+        <form action="mailto:nattaliaevilyn@gmail.com" method="post" enctype="text/plain">
+            
+            <div>
+                <label for="nome">Seu Nome</label> <br><br>
+                <input type="text" id="nome" name="Nome" placeholder="Como devo te chamar?" required>
+            </div>
+
+            <div>
+                <label for="assunto">Assunto</label> <br><br>
+                <input type="text" id="assunto" name="Assunto" placeholder="Ex: Proposta de Freelance" required>
+            </div>
+
+            <div>
+                <label for="mensagem">Mensagem</label> <br><br>
+                <textarea id="mensagem" name="Mensagem" placeholder="Escreva aqui os detalhes..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">
+                <i class="fa-solid fa-paper-plane"></i> Enviar E-mail
+            </button>
+        </form>
+
+        <div class="email-direto">
+            Prefere copiar o endereço? <br>
+            <a href="mailto:nattaliaevilyn@gmail.com">nattaliaevilyn@gmail.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
